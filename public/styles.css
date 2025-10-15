@@ -1,0 +1,76 @@
+:root {
+  --red: #ff4d4d;
+  --blue: #4d79ff;
+  --yellow: #ffd54f;
+  --green: #4dff88;
+  --bg: #f7fbff;
+  --ink: #13223a;
+}
+
+* { box-sizing: border-box; }
+html, body { height: 100%; }
+body {
+  margin: 0;
+  background: radial-gradient( circle at 10% 10%, #fff 0%, var(--bg) 60%);
+  font-family: 'Nunito', system-ui, -apple-system, Segoe UI, Roboto, sans-serif;
+  color: var(--ink);
+}
+
+.header {
+  display: flex; align-items: center; justify-content: space-between;
+  padding: 16px 20px; position: sticky; top: 0; z-index: 10;
+  background: linear-gradient(90deg, var(--yellow), var(--blue));
+  box-shadow: 0 8px 0 rgba(0,0,0,0.08);
+}
+.logo { display: flex; align-items: center; gap: 12px; }
+.logo h1 { font-family: 'Fredoka', cursive; margin: 0; font-size: 28px; color: #121212; text-shadow: 0 3px 0 rgba(0,0,0,0.1); }
+.mascot { font-size: 28px; transform: rotate(-10deg); animation: bob 2.4s ease-in-out infinite; }
+
+.progress { height: 10px; background: rgba(255,255,255,0.4); border-radius: 999px; width: 240px; overflow: hidden; }
+.progress .bar { height: 100%; width: 0; background: linear-gradient(90deg, #00e1ff, #4dff88); transition: width 500ms cubic-bezier(.2,1.1,.2,1); }
+
+.container { max-width: 960px; margin: 24px auto; padding: 0 16px; }
+
+.card {
+  background: #fff; border-radius: 18px; box-shadow: 0 10px 0 rgba(0,0,0,0.08);
+  padding: 14px; border: 3px solid #12121210;
+}
+.pop { animation: pop 400ms cubic-bezier(.2,1.4,.2,1); }
+.float { animation: float 6s ease-in-out infinite; }
+
+.composer form { display: grid; grid-template-columns: 1fr auto auto auto auto; gap: 10px; }
+.composer input[type="text"] {
+  padding: 12px 14px; border: 3px solid #12121215; border-radius: 12px; font-size: 16px;
+}
+select, input[type="datetime-local"], input[type="color"] { border: 3px solid #12121215; border-radius: 12px; padding: 10px; }
+
+.btn { background: var(--blue); color: #fff; border: none; border-radius: 12px; padding: 10px 16px; font-weight: 800; cursor: pointer; box-shadow: 0 6px 0 rgba(0,0,0,0.12); transition: transform 120ms ease, box-shadow 120ms ease; }
+.btn:hover { transform: translateY(-2px); box-shadow: 0 8px 0 rgba(0,0,0,0.2); }
+.btn:active { transform: translateY(1px); box-shadow: 0 4px 0 rgba(0,0,0,0.1); }
+.btn.danger { background: var(--red); }
+.btn.tiny { padding: 6px 10px; font-size: 14px; }
+.bouncy { animation: bounceIn 600ms cubic-bezier(.2,1.6,.2,1); }
+
+.btn-circle { width: 36px; height: 36px; border-radius: 50%; background: var(--green); border: 3px solid #12121220; font-weight: 900; }
+
+.board { margin-top: 18px; }
+.task-list { list-style: none; padding: 0; margin: 0; display: grid; gap: 12px; }
+.task { display: grid; grid-template-columns: auto 1fr auto; gap: 12px; align-items: center; border-left: 12px solid var(--yellow); }
+.task .title-row { display: flex; align-items: center; justify-content: space-between; gap: 12px; }
+.task .title { margin: 0; font-size: 18px; }
+.task .meta { font-size: 12px; color: #355; display: flex; gap: 8px; }
+.task .badge { padding: 4px 8px; border-radius: 999px; font-weight: 900; color: #121212; }
+
+.check { font-size: 16px; }
+.task.completed { opacity: 0.65; filter: grayscale(0.2); }
+.task.completed .title { text-decoration: line-through wavy 2px var(--red); }
+
+#confetti { position: fixed; inset: 0; pointer-events: none; z-index: 50; }
+.confetto { position: absolute; width: 10px; height: 14px; border-radius: 2px; opacity: 0; animation: confetti 1.8s ease forwards; }
+
+/* Animations */
+@keyframes bob { 0%,100%{ transform: translateY(0) rotate(-10deg);} 50%{ transform: translateY(-6px) rotate(-10deg);} }
+@keyframes pop { 0%{ transform: scale(.96); } 100%{ transform: scale(1); } }
+@keyframes float { 0%,100%{ transform: translateY(0);} 50%{ transform: translateY(-2px);} }
+@keyframes bounceIn { 0%{ transform: scale(.8);} 70%{ transform: scale(1.08);} 100%{ transform: scale(1);} }
+@keyframes confetti { 0%{ opacity:0; transform: translateY(-10px) rotate(0);} 10%{ opacity:1;} 100%{ opacity:0; transform: translateY(80vh) rotate(520deg);} }
