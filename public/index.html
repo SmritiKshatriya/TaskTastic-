@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>TaskTastic! 🎉</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@400;500;700&family=Nunito:wght@400;700;900&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/styles.css" />
+</head>
+<body>
+  <div id="confetti"></div>
+  <header class="header">
+    <div class="logo">
+      <div class="mascot" aria-hidden="true">🤖</div>
+      <h1>TaskTastic!</h1>
+    </div>
+    <div class="progress">
+      <div class="bar" id="progressBar"></div>
+    </div>
+  </header>
+
+  <main class="container">
+    <section class="composer card pop">
+      <form id="taskForm">
+        <input id="title" type="text" placeholder="What’s your epic quest?" required />
+        <input id="deadline" type="datetime-local" />
+        <select id="priority">
+          <option value="low">Low</option>
+          <option value="medium" selected>Medium</option>
+          <option value="high">High</option>
+        </select>
+        <input id="color" type="color" value="#ffd54f" />
+        <button type="submit" class="btn bouncy">Add Task</button>
+      </form>
+    </section>
+
+    <section class="board">
+      <ul id="taskList" class="task-list"></ul>
+    </section>
+  </main>
+
+  <template id="taskItemTpl">
+    <li class="task card float" data-id="">
+      <div class="task-left">
+        <button class="check btn-circle" aria-label="toggle done">✓</button>
+      </div>
+      <div class="task-body">
+        <div class="title-row">
+          <h3 class="title"></h3>
+          <div class="badge priority"></div>
+        </div>
+        <div class="meta">
+          <span class="deadline"></span>
+          <span class="timer" aria-live="polite"></span>
+        </div>
+      </div>
+      <div class="task-actions">
+        <button class="btn tiny edit">✏️</button>
+        <button class="btn tiny danger delete">🗑️</button>
+      </div>
+    </li>
+  </template>
+
+  <script src="/app.js" defer></script>
+</body>
+</html>
